@@ -1,0 +1,118 @@
+// Copy for group chats (M2, T41).
+
+const groups = {
+  section: "Groups",
+  newGroup: "New group",
+  avatarLabel: "{name}: a group of {n} bots",
+  row: {
+    label: "{name}, group of {n}",
+    working: "{names} working",
+    workingMany: "{name} and {n} more working",
+    needsYou: "Needs you",
+    paused: "Paused",
+    snoozed: "Snoozed until {when}",
+    noMessages: "No messages yet",
+    unread: "Unread",
+  },
+  header: {
+    members: "{n} bots",
+    open: "Edit {name}",
+    menu: "More for {name}",
+    lead: "Lead",
+    working: "Working",
+    paused: "This group is paused. New messages wait until you resume it.",
+    resume: "Resume",
+    tooFew: "This group has one bot left. Add a bot to talk here.",
+    addBot: "Add a bot",
+  },
+  menu: {
+    edit: "Edit group",
+    snooze: "Snooze",
+    wake: "Wake",
+    pause: "Pause group",
+    resume: "Resume group",
+    exportAll: "Copy chat as Markdown",
+    exportZip: "Save chat as a zip",
+    saved: "Saved {file}",
+    handOff: "Hand off…",
+    delete: "Delete group",
+    copied: "Copied the group chat",
+  },
+  dialog: {
+    createTitle: "New group",
+    editTitle: "Edit {name}",
+    description: "Talk to several bots in one chat. Each keeps its own memory and provider.",
+    name: "Name",
+    namePlaceholder: "Launch team",
+    members: "Bots",
+    membersHint: "Pick 2 to 8 bots.",
+    tooMany: "A group holds at most 8 bots.",
+    tooFew: "Pick at least 2 bots.",
+    noBots: "You need at least 2 bots for a group. Make another bot first.",
+    lead: "Lead",
+    leadHint: "A message that names nobody with @ goes to the lead.",
+    create: "Create group",
+    save: "Save group",
+    cancel: "Cancel",
+    close: "Close",
+    couldNot: "Could not save the group: {reason}",
+  },
+  delete: {
+    title: "Delete {name}?",
+    body: "The group and its messages go. The bots, their own chats, and their memory stay.",
+    submit: "Delete group",
+    cancel: "Cancel",
+    failed: "Could not delete the group: {reason}",
+  },
+  chat: {
+    label: "Chat in {name}",
+    emptyTitle: "{name} is ready",
+    emptyBody:
+      "Write to everyone here. A message with no @ goes to {lead}, the lead. Use @Name to pick who answers.",
+    emptyNoLead: "Add bots to this group to start.",
+    placeholder: "Message {name}",
+    goesTo: "Goes to {names}",
+    goesToLead: "Goes to {name}, the lead. Type @ to pick another bot",
+    notMemberLead: "{names} is not in this group, so {lead}, the lead, answers",
+    notMembersLead: "{names} are not in this group, so {lead}, the lead, answers",
+    notMember: "{names} is not in this group",
+    notMembers: "{names} are not in this group",
+    and: "{a} and {b}",
+    send: "Send",
+    stop: "Stop everyone",
+    couldNotSend: "Could not send: {reason}",
+    retry: "Retry",
+    cardFrom: "{name} asks",
+    leftGroup: "no longer in this group",
+  },
+  note: {
+    open: "Open {name}",
+    gone: "That group was deleted.",
+  },
+  handoff: {
+    title: "Hand off from {name}",
+    description: "Another bot takes over this work. It gets the group's messages you pick.",
+    to: "Hand off to",
+    include: "Include",
+    note: "Note",
+    notePlaceholder: "What should they do with it? (optional)",
+    submit: "Hand off",
+    cancel: "Cancel",
+    done: "Handed off to {name}",
+    couldNot: "Could not hand off: {reason}",
+  },
+  palette: {
+    open: "{name}",
+    newGroup: "New group",
+    stop: "Stop everyone in {name}",
+    edit: "Edit {name}",
+  },
+};
+
+export default groups;
+
+declare module "./en" {
+  interface CopyBook {
+    groups: typeof groups;
+  }
+}

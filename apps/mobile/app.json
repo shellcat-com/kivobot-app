@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "KivoBot",
+    "slug": "kivobot",
+    "version": "0.1.0",
+    "scheme": "kivobot",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "app.kivobot.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "KivoBot scans the pairing QR code shown on your computer.",
+        "NSLocalNetworkUsageDescription": "KivoBot connects to your KivoBot daemon on your home network."
+      }
+    },
+    "android": {
+      "package": "app.kivobot.mobile",
+      "permissions": ["android.permission.CAMERA"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "KivoBot scans the pairing QR code shown on your computer."
+        }
+      ],
+      "./plugins/withTlsPinning.js"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

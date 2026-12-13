@@ -1,0 +1,17 @@
+{
+  "name": "@kivobot/bot-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server with KivoBot's tools for bots.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

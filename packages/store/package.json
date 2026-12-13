@@ -1,0 +1,23 @@
+{
+  "name": "@kivobot/store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SQLite schema, migrations, repositories.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/core": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The app's own commands for its one window: the starting page and the daemon's page on this Mac.",
+  "windows": ["main"],
+  "local": true,
+  "remote": {
+    "urls": ["http://127.0.0.1:*", "http://localhost:*"]
+  },
+  "permissions": [
+    "allow-desktop-notify",
+    "allow-desktop-set-badge",
+    "allow-desktop-ready",
+    "allow-desktop-self-test-result",
+    "allow-desktop-retry",
+    "allow-desktop-status",
+    "allow-desktop-open-external",
+    "allow-desktop-updates-status",
+    "allow-desktop-updates-check",
+    "allow-desktop-updates-install",
+    "allow-desktop-updates-restart",
+    "allow-desktop-updates-set-automatic",
+    "allow-desktop-login-status",
+    "allow-desktop-login-set"
+  ]
+}

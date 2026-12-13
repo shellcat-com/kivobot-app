@@ -1,0 +1,16 @@
+{
+  "name": "@kivobot/engine-acp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Adapter for ACP agents, with OpenCode as the first preset.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^2.9.1",
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*"
+  }
+}

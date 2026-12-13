@@ -1,0 +1,1 @@
+ALTER TABLE `bots` ADD `reply_style` text;

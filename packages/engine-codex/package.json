@@ -1,0 +1,15 @@
+{
+  "name": "@kivobot/engine-codex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Adapter for the user's installed Codex.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*"
+  }
+}

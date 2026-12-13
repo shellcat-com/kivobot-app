@@ -1,0 +1,22 @@
+{
+  "name": "@kivobot/app-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Apps: connections, sign-in, catalogue.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/core": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*",
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.6.7"
+  }
+}

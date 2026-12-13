@@ -1,0 +1,10 @@
+[package]
+name = "kivobot-launcher"
+version = "0.1.0"
+edition = "2021"
+description = "Finds bun and the KivoBot repository, starts and stops kivobotd."
+publish = false
+
+# Signals and process groups, on Unix only (T55).
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"

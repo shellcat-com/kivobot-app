@@ -1,0 +1,22 @@
+import { expect, test } from "bun:test";
+import { slugify } from "./slugify";
+
+test("joins words with a dash", () => {
+  expect(slugify("Hello World")).toBe("hello-world");
+});
+
+test("keeps a slug as it is", () => {
+  expect(slugify("already-a-slug")).toBe("already-a-slug");
+});
+
+test("uses one dash for a run of symbols and spaces", () => {
+  expect(slugify("Rock & Roll")).toBe("rock-roll");
+});
+
+test("drops spaces at the ends", () => {
+  expect(slugify("  Trim me  ")).toBe("trim-me");
+});
+
+test("drops a dash left at the end", () => {
+  expect(slugify("Ends with a dash!")).toBe("ends-with-a-dash");
+});

@@ -1,0 +1,14 @@
+{
+  "name": "@kivobot/engine-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Engine adapter interface, process helpers, mock engine, replay harness.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*"
+  }
+}

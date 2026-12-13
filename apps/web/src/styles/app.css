@@ -1,0 +1,15 @@
+/* KivoBot's tokens, themes, and Tailwind entry come from @kivobot/ui (task T03). The body's
+   colours, font, line height, and the focus ring are set there too. */
+@import "@kivobot/ui/styles.css";
+
+@source "..";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}

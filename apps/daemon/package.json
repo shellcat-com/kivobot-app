@@ -1,0 +1,27 @@
+{
+  "name": "@kivobot/daemon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "kivobotd: entry, gateway, RPC handlers, wiring.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/app-gateway": "workspace:*",
+    "@kivobot/app-mac": "workspace:*",
+    "@kivobot/bot-tools": "workspace:*",
+    "@kivobot/connections": "workspace:*",
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/core": "workspace:*",
+    "@kivobot/engine-acp": "workspace:*",
+    "@kivobot/engine-claude": "workspace:*",
+    "@kivobot/engine-codex": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*",
+    "@kivobot/screen": "workspace:*",
+    "@kivobot/store": "workspace:*",
+    "@kivobot/ui": "workspace:*",
+    "hono": "^4.13.20",
+    "simple-icons": "16.38.1"
+  }
+}

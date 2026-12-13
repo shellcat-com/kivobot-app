@@ -1,0 +1,8 @@
+@import "../src/styles.css";
+@source ".";
+
+/* The outline test: every facet in one solid colour. */
+.kv-silhouette .kv-av-facet {
+  fill: var(--text) !important;
+  stroke: var(--text) !important;
+}

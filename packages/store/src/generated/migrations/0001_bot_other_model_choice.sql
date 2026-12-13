@@ -1,0 +1,1 @@
+ALTER TABLE `bots` ADD `other_model_choice` text;

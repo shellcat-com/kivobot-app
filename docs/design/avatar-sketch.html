@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KivoBot avatar idea</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); color: var(--foreground); font-size: 13px; line-height: 1.45; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .sub { margin: 0 0 14px; color: var(--muted-foreground); }
+  h3 { font-size: 13px; font-weight: 600; margin: 22px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .cell { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 14px 8px 10px;
+          display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+  .cell svg { width: 72px; height: 72px; display: block; }
+  .cell b { font-weight: 600; font-size: 12.5px; }
+  .states { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .states .cell { padding: 12px 4px 8px; gap: 6px; }
+  .states svg { width: 52px; height: 52px; }
+  .states span { color: var(--muted-foreground); font-size: 11.5px; text-align: center; }
+  .roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius);
+         background: var(--card); padding: 8px 10px; min-width: 0; }
+  .row svg { width: 34px; height: 34px; flex: none; }
+  .row div { min-width: 0; }
+  .row b { display: block; font-weight: 600; }
+  .row span { display: block; color: var(--muted-foreground); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .note { margin: 14px 0 0; color: var(--muted-foreground); font-size: 12px; }
+  .f { stroke-linejoin: round; stroke-width: 2; }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .roster { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="crane">
+      <polygon class="f" points="48,12 30,56 66,56" fill="#8f97f2" stroke="#8f97f2"/>
+      <polygon class="f" points="30,56 66,56 48,76" fill="#4f57c4" stroke="#4f57c4"/>
+      <polygon class="f" points="30,56 12,28 39,49" fill="#6b74e6" stroke="#6b74e6"/>
+      <polygon class="f" points="12,28 3,39 19,35" fill="#4f57c4" stroke="#4f57c4"/>
+      <polygon class="f" points="66,56 90,30 57,49" fill="#6b74e6" stroke="#6b74e6"/>
+    </g>
+    <g id="fox">
+      <polygon class="f" points="16,14 40,34 48,34 48,86 14,48" fill="#f08a5d" stroke="#f08a5d"/>
+      <polygon class="f" points="80,14 56,34 48,34 48,86 82,48" fill="#c24f2a" stroke="#c24f2a"/>
+      <polygon class="f" points="40,72 56,72 48,86" fill="#7a2e16" stroke="#7a2e16"/>
+    </g>
+    <g id="boat">
+      <polygon class="f" points="46,12 46,54 16,54" fill="#f2c268" stroke="#f2c268"/>
+      <polygon class="f" points="52,22 78,54 52,54" fill="#e0a23a" stroke="#e0a23a"/>
+      <polygon class="f" points="10,60 86,60 70,82 26,82" fill="#c7842a" stroke="#c7842a"/>
+    </g>
+    <g id="kite">
+      <polygon class="f" points="48,8 20,40 48,82" fill="#5fd0c5" stroke="#5fd0c5"/>
+      <polygon class="f" points="48,8 76,40 48,82" fill="#2a8f87" stroke="#2a8f87"/>
+      <polygon class="f" points="48,82 62,80 58,93" fill="#35b3a8" stroke="#35b3a8"/>
+    </g>
+    <g id="gem">
+      <polygon class="f" points="48,10 20,34 48,44" fill="#f08fb6" stroke="#f08fb6"/>
+      <polygon class="f" points="48,10 76,34 48,44" fill="#e0679a" stroke="#e0679a"/>
+      <polygon class="f" points="20,34 48,44 48,88" fill="#e0679a" stroke="#e0679a"/>
+      <polygon class="f" points="76,34 48,44 48,88" fill="#c24a7e" stroke="#c24a7e"/>
+    </g>
+    <g id="leaf" transform="rotate(18 48 48)">
+      <polygon class="f" points="48,8 22,42 30,70 48,84" fill="#b3db62" stroke="#b3db62"/>
+      <polygon class="f" points="48,8 74,42 66,70 48,84" fill="#6f9a2c" stroke="#6f9a2c"/>
+      <polygon class="f" points="46,84 50,84 50,95 46,95" fill="#6f9a2c" stroke="#6f9a2c"/>
+    </g>
+    <g id="peak">
+      <polygon class="f" points="42,82 66,36 90,82" fill="#7c8a9c" stroke="#7c8a9c"/>
+      <polygon class="f" points="8,82 38,18 50,82" fill="#a4b0bf" stroke="#a4b0bf"/>
+      <polygon class="f" points="38,18 70,82 50,82" fill="#5f6b7c" stroke="#5f6b7c"/>
+    </g>
+    <g id="star">
+      <polygon class="f" points="48,6 60,36 48,48" fill="#7cc0f2" stroke="#7cc0f2"/>
+      <polygon class="f" points="48,6 36,36 48,48" fill="#2f84c6" stroke="#2f84c6"/>
+      <polygon class="f" points="90,48 60,36 48,48" fill="#2f84c6" stroke="#2f84c6"/>
+      <polygon class="f" points="90,48 60,60 48,48" fill="#7cc0f2" stroke="#7cc0f2"/>
+      <polygon class="f" points="48,90 60,60 48,48" fill="#2f84c6" stroke="#2f84c6"/>
+      <polygon class="f" points="48,90 36,60 48,48" fill="#7cc0f2" stroke="#7cc0f2"/>
+      <polygon class="f" points="6,48 36,60 48,48" fill="#2f84c6" stroke="#2f84c6"/>
+      <polygon class="f" points="6,48 36,36 48,48" fill="#7cc0f2" stroke="#7cc0f2"/>
+    </g>
+  </defs>
+</svg>
+
+<section aria-labelledby="t">
+  <h2 id="t">Avatar idea: paper folds</h2>
+  <p class="sub">No eyes and no faces. Each bot is a small folded-paper figure, and its outline tells you who it is. This is a rough sketch of the idea, not the final art.</p>
+
+  <div class="grid">
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Crane"><use href="#crane"/></svg><b>Crane</b></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Fox"><use href="#fox"/></svg><b>Fox</b></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Boat"><use href="#boat"/></svg><b>Boat</b></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Kite"><use href="#kite"/></svg><b>Kite</b></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Gem"><use href="#gem"/></svg><b>Gem</b></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Leaf"><use href="#leaf"/></svg><b>Leaf</b></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Peak"><use href="#peak"/></svg><b>Peak</b></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Star"><use href="#star"/></svg><b>Star</b></div>
+  </div>
+
+  <h3>How one bot shows what it is doing</h3>
+  <div class="states">
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Idle"><use href="#fox"/></svg><span>Idle</span></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Thinking">
+      <use href="#fox"/>
+      <circle cx="78" cy="78" r="15" fill="var(--card)"/><circle cx="78" cy="78" r="12" fill="var(--muted-foreground)"/>
+      <circle cx="72" cy="78" r="2" fill="var(--card)"/><circle cx="78" cy="78" r="2" fill="var(--card)"/><circle cx="84" cy="78" r="2" fill="var(--card)"/>
+    </svg><span>Thinking</span></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Working">
+      <use href="#fox"/>
+      <circle cx="78" cy="78" r="15" fill="var(--card)"/><circle cx="78" cy="78" r="12" fill="var(--info)"/>
+      <path d="M72 78a6 6 0 1 1 6 6" fill="none" stroke="var(--card)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg><span>Working</span></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Needs you">
+      <g transform="rotate(-9 48 60)"><use href="#fox"/></g>
+      <circle cx="78" cy="78" r="15" fill="var(--card)"/><circle cx="78" cy="78" r="12" fill="var(--warning)"/>
+      <text x="78" y="83.5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--card)" font-family="var(--font-sans)">?</text>
+    </svg><span>Needs you</span></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Done">
+      <use href="#fox"/>
+      <circle cx="78" cy="78" r="15" fill="var(--card)"/><circle cx="78" cy="78" r="12" fill="var(--success)"/>
+      <path d="M72 78l4.5 4.5L85 74" fill="none" stroke="var(--card)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg><span>Done</span></div>
+    <div class="cell"><svg viewBox="0 0 96 96" role="img" aria-label="Problem">
+      <g transform="rotate(7 48 60)"><use href="#fox"/></g>
+      <circle cx="78" cy="78" r="15" fill="var(--card)"/><circle cx="78" cy="78" r="12" fill="var(--destructive)"/>
+      <text x="78" y="83.5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--card)" font-family="var(--font-sans)">!</text>
+    </svg><span>Problem</span></div>
+  </div>
+
+  <h3>In the bot list</h3>
+  <div class="roster">
+    <div class="row"><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#crane"/></svg><div><b>Kivo</b><span>Three bots are working. One needs you.</span></div></div>
+    <div class="row"><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#fox"/></svg><div><b>Researcher</b><span>Found 12 sources. Writing the summary.</span></div></div>
+    <div class="row"><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#boat"/></svg><div><b>Developer</b><span>Running tests</span></div></div>
+    <div class="row"><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#kite"/></svg><div><b>Writer</b><span>Draft is ready for you to read.</span></div></div>
+  </div>
+
+  <p class="note">In the app, one part of each figure also moves: a wing lifts, an ear tilts, a sail fills. The design thread will draw all twelve properly and test them at small sizes.</p>
+</section>
+
+</body>
+</html>

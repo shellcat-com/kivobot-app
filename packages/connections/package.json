@@ -1,0 +1,19 @@
+{
+  "name": "@kivobot/connections",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Engine detection, sign-in state, model lists, sign-in terminal.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/core": "workspace:*",
+    "@kivobot/engine-acp": "workspace:*",
+    "@kivobot/engine-claude": "workspace:*",
+    "@kivobot/engine-codex": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*"
+  }
+}

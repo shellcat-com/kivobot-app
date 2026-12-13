@@ -1,0 +1,128 @@
+/* The page the window shows while kivobotd starts. Colours follow packages/ui/src/tokens.css
+   (Kivo theme). */
+:root {
+  color-scheme: light dark;
+  --bg: #edf1f5;
+  --text: #121820;
+  --text-muted: #4a5563;
+  --accent: #0f7f80;
+  --accent-ink: #ffffff;
+  --crane-hi: #0f7f80;
+  --crane-lo: #0a5b5c;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1118;
+    --text: #e6edf3;
+    --text-muted: #9aa7b4;
+    --accent: #5fd0cf;
+    --accent-ink: #0c1118;
+    --crane-hi: #5fd0cf;
+    --crane-lo: #3f8c8b;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.startup {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.crane {
+  width: 64px;
+  height: 64px;
+}
+
+.crane .hi {
+  fill: var(--crane-hi);
+}
+
+.crane .lo {
+  fill: var(--crane-lo);
+}
+
+.crane .wing {
+  transform-origin: 53px 52px;
+  animation: lift 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes lift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-22deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crane .wing {
+    animation: none;
+  }
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.detail {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.log .detail {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  text-align: left;
+}
+
+.error .wing {
+  animation: none;
+  transform: rotate(22deg);
+}
+
+button {
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

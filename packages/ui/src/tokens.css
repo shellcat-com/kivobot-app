@@ -1,0 +1,362 @@
+/*
+ * KivoBot design tokens. Master plan 8.3 names them; DESIGN.md says what each role is for.
+ * Components read only these variables. A theme changes values, never names.
+ * The scheme blocks below are generated from src/themes. Run `bun run --filter @kivobot/ui tokens`.
+ */
+
+/* @generated scheme tokens: start */
+/* Default theme Kivo. applyAppearance writes other themes inline on the root element. */
+:root,
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1118;
+  --surface-1: #11171f;
+  --surface-2: #171f29;
+  --surface-3: #1f2834;
+  --border-base: #29333f;
+  --text: #e8eef5;
+  --text-muted-base: #9fb0c3;
+  --text-faint-base: #8a9db2;
+  --accent: #5fd0cf;
+  --success: #4cc38a;
+  --warning: #f0b44c;
+  --danger: #f0736a;
+  --ink-on-fill: #0c1118;
+  --border-control-base: #637384;
+  --shadow-color: rgb(0 0 0 / 0.42);
+  --bot-ember: #f2805a;
+  --bot-ember-ink: #121820;
+  --bot-ember-hi: var(--bot-ember);
+  --bot-ember-lo: color-mix(in oklab, var(--bot-ember) 66%, #000);
+  --bot-amber: #f2b84b;
+  --bot-amber-ink: #121820;
+  --bot-amber-hi: var(--bot-amber);
+  --bot-amber-lo: color-mix(in oklab, var(--bot-amber) 66%, #000);
+  --bot-lime: #a8d65e;
+  --bot-lime-ink: #121820;
+  --bot-lime-hi: var(--bot-lime);
+  --bot-lime-lo: color-mix(in oklab, var(--bot-lime) 66%, #000);
+  --bot-mint: #5fd6a4;
+  --bot-mint-ink: #121820;
+  --bot-mint-hi: var(--bot-mint);
+  --bot-mint-lo: color-mix(in oklab, var(--bot-mint) 66%, #000);
+  --bot-teal: #4cc9c0;
+  --bot-teal-ink: #121820;
+  --bot-teal-hi: var(--bot-teal);
+  --bot-teal-lo: color-mix(in oklab, var(--bot-teal) 66%, #000);
+  --bot-sky: #62b4f2;
+  --bot-sky-ink: #121820;
+  --bot-sky-hi: var(--bot-sky);
+  --bot-sky-lo: color-mix(in oklab, var(--bot-sky) 66%, #000);
+  --bot-indigo: #929bf7;
+  --bot-indigo-ink: #121820;
+  --bot-indigo-hi: var(--bot-indigo);
+  --bot-indigo-lo: color-mix(in oklab, var(--bot-indigo) 66%, #000);
+  --bot-violet: #b893f2;
+  --bot-violet-ink: #121820;
+  --bot-violet-hi: var(--bot-violet);
+  --bot-violet-lo: color-mix(in oklab, var(--bot-violet) 66%, #000);
+  --bot-rose: #f286b2;
+  --bot-rose-ink: #121820;
+  --bot-rose-hi: var(--bot-rose);
+  --bot-rose-lo: color-mix(in oklab, var(--bot-rose) 66%, #000);
+  --bot-slate: #a2afc0;
+  --bot-slate-ink: #121820;
+  --bot-slate-hi: var(--bot-slate);
+  --bot-slate-lo: color-mix(in oklab, var(--bot-slate) 66%, #000);
+}
+
+:root[data-scheme="light"] {
+  color-scheme: light;
+  --bg: #edf1f5;
+  --surface-1: #ffffff;
+  --surface-2: #f4f7f9;
+  --surface-3: #e5ebf0;
+  --border-base: #d8e0e7;
+  --text: #16202b;
+  --text-muted-base: #4f5e6e;
+  --text-faint-base: #586777;
+  --accent: #0f7f80;
+  --success: #1a784a;
+  --warning: #8a5700;
+  --danger: #be392f;
+  --ink-on-fill: #ffffff;
+  --border-control-base: #798694;
+  --shadow-color: rgb(20 28 38 / 0.14);
+  --bot-ember: #bd4b25;
+  --bot-ember-ink: #ffffff;
+  --bot-ember-hi: color-mix(in oklab, var(--bot-ember) 62%, #fff);
+  --bot-ember-lo: var(--bot-ember);
+  --bot-amber: #91600b;
+  --bot-amber-ink: #ffffff;
+  --bot-amber-hi: color-mix(in oklab, var(--bot-amber) 62%, #fff);
+  --bot-amber-lo: var(--bot-amber);
+  --bot-lime: #4d7516;
+  --bot-lime-ink: #ffffff;
+  --bot-lime-hi: color-mix(in oklab, var(--bot-lime) 62%, #fff);
+  --bot-lime-lo: var(--bot-lime);
+  --bot-mint: #1b7a55;
+  --bot-mint-ink: #ffffff;
+  --bot-mint-hi: color-mix(in oklab, var(--bot-mint) 62%, #fff);
+  --bot-mint-lo: var(--bot-mint);
+  --bot-teal: #11736e;
+  --bot-teal-ink: #ffffff;
+  --bot-teal-hi: color-mix(in oklab, var(--bot-teal) 62%, #fff);
+  --bot-teal-lo: var(--bot-teal);
+  --bot-sky: #1f68aa;
+  --bot-sky-ink: #ffffff;
+  --bot-sky-hi: color-mix(in oklab, var(--bot-sky) 62%, #fff);
+  --bot-sky-lo: var(--bot-sky);
+  --bot-indigo: #4a52cc;
+  --bot-indigo-ink: #ffffff;
+  --bot-indigo-hi: color-mix(in oklab, var(--bot-indigo) 62%, #fff);
+  --bot-indigo-lo: var(--bot-indigo);
+  --bot-violet: #7448c2;
+  --bot-violet-ink: #ffffff;
+  --bot-violet-hi: color-mix(in oklab, var(--bot-violet) 62%, #fff);
+  --bot-violet-lo: var(--bot-violet);
+  --bot-rose: #b8366f;
+  --bot-rose-ink: #ffffff;
+  --bot-rose-hi: color-mix(in oklab, var(--bot-rose) 62%, #fff);
+  --bot-rose-lo: var(--bot-rose);
+  --bot-slate: #566679;
+  --bot-slate-ink: #ffffff;
+  --bot-slate-hi: color-mix(in oklab, var(--bot-slate) 62%, #fff);
+  --bot-slate-lo: var(--bot-slate);
+}
+/* @generated scheme tokens: end */
+
+/*
+ * Code colours for syntax highlighting, one set per scheme for every theme. They are their own
+ * hues, not bot colours, because a bot colour means "this bot" (DESIGN.md). Each passes 4.5:1
+ * on surface-1, -2, and -3 in all six themes (themes.test.ts checks).
+ */
+:root,
+:root[data-scheme="dark"] {
+  --code-keyword: #c9a8ff;
+  --code-string: #b5d98b;
+  --code-function: #8fcbff;
+  --code-constant: #f2c46f;
+  --code-parameter: #ffae94;
+}
+
+:root[data-scheme="light"] {
+  --code-keyword: #6436b8;
+  --code-string: #3b630f;
+  --code-function: #1b5894;
+  --code-constant: #774c00;
+  --code-parameter: #9c3a18;
+}
+
+/*
+ * Large sheets (Settings) and the cards inside them. Dark: the rail is the deepest layer, the
+ * content one step up, and cards one more, each with a faint light edge on top. Light: paper
+ * white cards on a soft tinted ground, with a slightly deeper rail. Fields are white in light
+ * and one step up in dark, so they read as wells on either card. Every value is a base surface
+ * or a mix between two, so the contrast table in themes.test.ts covers them.
+ */
+:root,
+:root[data-scheme="dark"] {
+  --sheet-rail: var(--bg);
+  --sheet-ground: var(--surface-1);
+  --card: var(--surface-2);
+  --card-edge:
+    inset 0 1px 0 0 color-mix(in srgb, var(--text) 6%, transparent), 0 0 0 1px var(--border);
+  --field: var(--surface-3);
+  --scrim: color-mix(in srgb, var(--bg) 62%, transparent);
+  --scrim-blur: 14px;
+}
+
+:root[data-scheme="light"] {
+  --sheet-rail: color-mix(in srgb, var(--surface-3) 40%, var(--bg));
+  --sheet-ground: var(--bg);
+  --card: var(--surface-1);
+  --card-edge: 0 1px 2px 0 var(--shadow-color), 0 0 0 1px var(--border);
+  --field: var(--surface-1);
+  --scrim: color-mix(in srgb, var(--text) 16%, transparent);
+  --scrim-blur: 14px;
+}
+
+:root {
+  /* Contrast, 0.8 to 1.5. Borders and muted text mix toward --text above 1, toward --bg below. */
+  --contrast: 1;
+  --contrast-up: clamp(0%, calc((var(--contrast) - 1) * 100%), 100%);
+  --contrast-down: clamp(0%, calc((1 - var(--contrast)) * 100%), 100%);
+  --border: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--border-base), var(--bg) var(--contrast-down)),
+    var(--text) var(--contrast-up)
+  );
+  --border-control: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--border-control-base), var(--bg) var(--contrast-down)),
+    var(--text) var(--contrast-up)
+  );
+  --text-muted: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--text-muted-base), var(--bg) var(--contrast-down)),
+    var(--text) var(--contrast-up)
+  );
+  --text-faint: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--text-faint-base), var(--bg) var(--contrast-down)),
+    var(--text) var(--contrast-up)
+  );
+
+  /* Bot message tints: 16% of the body colour on --surface-2 (BOT_SOFT_AMOUNT). */
+  --bot-ember-soft: color-mix(in srgb, var(--bot-ember) 16%, var(--surface-2));
+  --bot-amber-soft: color-mix(in srgb, var(--bot-amber) 16%, var(--surface-2));
+  --bot-lime-soft: color-mix(in srgb, var(--bot-lime) 16%, var(--surface-2));
+  --bot-mint-soft: color-mix(in srgb, var(--bot-mint) 16%, var(--surface-2));
+  --bot-teal-soft: color-mix(in srgb, var(--bot-teal) 16%, var(--surface-2));
+  --bot-sky-soft: color-mix(in srgb, var(--bot-sky) 16%, var(--surface-2));
+  --bot-indigo-soft: color-mix(in srgb, var(--bot-indigo) 16%, var(--surface-2));
+  --bot-violet-soft: color-mix(in srgb, var(--bot-violet) 16%, var(--surface-2));
+  --bot-rose-soft: color-mix(in srgb, var(--bot-rose) 16%, var(--surface-2));
+  --bot-slate-soft: color-mix(in srgb, var(--bot-slate) 16%, var(--surface-2));
+
+  /* Type. Three fonts and three sizes; every other size scales from --size-ui. */
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "Adwaita Sans",
+    Cantarell, system-ui, sans-serif;
+  --font-prompt: var(--font-ui);
+  --font-code: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, "Adwaita Mono", monospace;
+  --size-ui: 14px;
+  --size-prompt: 14px;
+  --size-code: 13px;
+  /* On a touch screen the message box text is at least 16 px, so the page does not zoom. */
+  --size-prompt-touch: max(16px, var(--size-prompt));
+  --size-title: calc(var(--size-ui) * 20 / 14);
+  --size-section: calc(var(--size-ui) * 16 / 14);
+  --size-body: var(--size-ui);
+  --size-small: max(12px, calc(var(--size-ui) * 13 / 14));
+  --size-caption: max(12px, calc(var(--size-ui) * 12 / 14));
+  --leading-body: 1.5;
+  --leading-title: 1.3;
+  --code-white-space: pre-wrap;
+
+  /* States derived from the base colours: hover and press for filled buttons, and the tints
+     behind added and removed lines in a diff. The scrim behind dialogs is set per scheme above. */
+  --accent-hover: color-mix(in srgb, var(--accent) 86%, var(--text));
+  --accent-press: color-mix(in srgb, var(--accent) 76%, var(--text));
+  --danger-hover: color-mix(in srgb, var(--danger) 86%, var(--text));
+  --danger-press: color-mix(in srgb, var(--danger) 76%, var(--text));
+  --surface-3-hover: color-mix(in srgb, var(--surface-3) 88%, var(--text));
+  --surface-3-press: color-mix(in srgb, var(--surface-3) 80%, var(--text));
+  /* A quiet hover for rows and links on any surface: half of --surface-3 over what is behind. */
+  --hover-wash: color-mix(in srgb, var(--surface-3) 60%, transparent);
+  --diff-add: color-mix(in srgb, var(--success) 16%, transparent);
+  --diff-remove: color-mix(in srgb, var(--danger) 16%, transparent);
+
+  /* Layout */
+  --reading-width: 72ch;
+  --chat-width: 760px;
+  /* The column a large sheet's content sits in (Settings), centred in the space beside the rail. */
+  --sheet-content-width: 720px;
+  --roster-width: 288px;
+  --panel-width: 360px;
+  --row-height: 56px;
+  --menu-row-height: 32px;
+  --control-height: 32px;
+  --control-height-lg: 40px;
+  /* A dialog's width, unless the dialog sets its own. */
+  --dialog-width: min(520px, calc(100vw - var(--space-8)));
+  /* A bottom sheet stops short of the top, so the page behind still shows. */
+  --sheet-max-height: 88dvh;
+  /* A popover with a list scrolls past this height. */
+  --list-max-height: min(30rem, 70dvh);
+  /* Notices: their width, and how far up they sit (the chat sets it above its message box). */
+  --notice-width: min(420px, calc(100vw - var(--space-8)));
+  --notice-bottom: 0px;
+  /* The command palette sits this far from the top. */
+  --palette-top: 12dvh;
+  /* A fixed-width button whose label changes (Connect, Connecting, Connected, Reconnect). */
+  --state-button-width: 9.5em;
+  /* A text column next to a control wraps under it below this width. */
+  --text-column-min: 12em;
+  /* The block shown at the end of a reply while it streams. */
+  --caret-width: 0.5em;
+  --caret-height: 1em;
+
+  /* Avatar sizes (master plan 8.4). */
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 64px;
+  --avatar-xl: 96px;
+
+  /* Spacing: a 4 px scale (4, 8, 12, 16, 24, 32, 48). */
+  --space-unit: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radii */
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-dialog: 14px;
+  --radius-sheet: 20px;
+  --radius-full: 9999px;
+
+  /* Depth: two levels, only for things that float. */
+  --shadow-1: 0 2px 8px var(--shadow-color), 0 0 0 1px var(--border);
+  --shadow-2: 0 12px 32px var(--shadow-color), 0 0 0 1px var(--border);
+
+  /* Focus */
+  --focus-ring-width: 2px;
+
+  /* Motion (section 9) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration-press: 120ms;
+  --duration-popover: 180ms;
+  --duration-panel: 240ms;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-height: 44px;
+    --control-height-lg: 48px;
+    --menu-row-height: 44px;
+  }
+}
+
+/* Replies (T49) */
+:root {
+  /* A long reply set as a document: its line height and the gaps between its blocks. */
+  --leading-reply: 1.6;
+  --reply-gap: var(--space-3);
+  --reply-gap-h2: var(--space-6);
+  --reply-gap-h3: var(--space-4);
+  --reply-list-gap: 6px;
+  --reply-list-indent: 20px;
+  /* Table cells: 8 px top and bottom, 12 px at the sides. */
+  --reply-cell-y: var(--space-2);
+  --reply-cell-x: var(--space-3);
+  /* A long message of your own shows this many lines until "Show more". */
+  --message-fold-lines: 8;
+}
+
+/* Charts (T52) */
+/*
+ * Series colours for `chart` blocks: blue, orange, purple, green, in that order. Their own hues,
+ * not bot colours, since a bot colour means "this bot". One set per scheme for every theme.
+ * Each reaches 3:1 on --surface-1 and --bg in all six themes (chart-tokens.test.ts checks).
+ */
+:root,
+:root[data-scheme="dark"] {
+  --chart-1: #5ab4f0;
+  --chart-2: #f0a04b;
+  --chart-3: #b48cf0;
+  --chart-4: #5cc98a;
+}
+
+:root[data-scheme="light"] {
+  --chart-1: #1f6fb8;
+  --chart-2: #b35c00;
+  --chart-3: #7a4cc4;
+  --chart-4: #1d7a4a;
+}

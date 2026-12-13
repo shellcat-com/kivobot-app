@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "apps/*/src",
+    "packages/*/src",
+    "packages/*/gallery",
+    "packages/*/live",
+    "scripts",
+    "tests"
+  ],
+  "exclude": ["**/node_modules", "**/dist", "spikes", ".artifacts"]
+}

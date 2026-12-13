@@ -1,0 +1,4 @@
+{"t":0,"dir":"out","msg":{"jsonrpc":"2.0","id":3,"method":"session/prompt","params":{"sessionId":"ses_df85d3386ffepLGWKJ5xLEcuuJ","prompt":[{"type":"text","text":"Reply with exactly: hello from kivobot"}]}}}
+{"t":7034,"dir":"in","msg":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"ses_df85d3386ffepLGWKJ5xLEcuuJ","update":{"sessionUpdate":"agent_message_chunk","messageId":"msg_207a2d4df001QQkLq2OC3sa7U2","content":{"type":"text","text":"hello from kivobot"}}}}}
+{"t":7082,"dir":"in","msg":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"ses_df85d3386ffepLGWKJ5xLEcuuJ","update":{"sessionUpdate":"usage_update","used":41896,"size":200000,"cost":{"amount":0,"currency":"USD"}}}}}
+{"t":7082,"dir":"in","msg":{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn","usage":{"inputTokens":41896,"outputTokens":7,"totalTokens":41903},"_meta":{}}}}

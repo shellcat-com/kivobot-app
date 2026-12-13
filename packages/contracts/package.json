@@ -1,0 +1,14 @@
+{
+  "name": "@kivobot/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zod schemas and types: entities, RPC, events, errors.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./examples": "./src/examples.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

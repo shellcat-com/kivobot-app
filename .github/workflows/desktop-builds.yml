@@ -1,0 +1,49 @@
+name: Desktop Builds
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build desktop installer (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x64
+            os: ubuntu-22.04
+            cmd: bun run apps/desktop/src/platform-build.ts
+            artifact_path: apps/desktop/src-tauri/target/self-contained/release/bundle/
+          - name: windows-x64
+            os: windows-latest
+            cmd: bun run apps/desktop/src/platform-build.ts
+            artifact_path: apps/desktop/src-tauri/target/self-contained/release/bundle/
+          - name: macos-arm64
+            os: macos-latest
+            cmd: bun run dmg:build
+            artifact_path: apps/desktop/src-tauri/target/self-contained/release/bundle/
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux Tauri system packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev patchelf
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kivobot-desktop-${{ matrix.name }}
+          path: ${{ matrix.artifact_path }}

@@ -1,0 +1,59 @@
+KivoBot for Mac {version}
+
+KivoBot runs a team of AI bots on the agent programs you already have
+(Claude Code, Codex, OpenCode and others). It needs a Mac with Apple
+silicon and macOS 13 or later.
+
+
+INSTALL
+
+1. Drag KivoBot onto the Applications folder in this window.
+2. Eject this disk: click the eject button next to KivoBot in the
+   Finder sidebar.
+3. Open KivoBot from your Applications folder.
+
+
+THE FIRST OPEN: "OPEN ANYWAY"
+
+The first time you open KivoBot, macOS stops it. You do this once.
+
+What you see: a small window with the KivoBot icon and the title
+"KivoBot" Not Opened. Under it: "Apple could not verify "KivoBot" is
+free of malware that may harm your Mac or compromise your privacy."
+It has two buttons: Done and Move to Trash.
+
+1. Click Done. Do not click Move to Trash.
+2. Open System Settings and click Privacy & Security in the sidebar.
+3. Scroll down to the Security part. It has a line that says
+   "KivoBot" was blocked to protect your Mac, with a button
+   Open Anyway next to it. The line stays for about an hour after
+   you tried to open KivoBot. If it is gone, open KivoBot again.
+4. Click Open Anyway. macOS asks once more: click Open Anyway, then
+   enter your Mac password or use Touch ID.
+
+KivoBot opens. After that it opens like any other app.
+
+On macOS 13 and 14 there is a shorter way: in Applications,
+Control-click KivoBot, choose Open, then click Open.
+
+
+WHY THIS STEP
+
+KivoBot is not signed with a paid Apple Developer account, and Apple
+has not checked it (this is called notarisation). macOS shows this
+warning for every app like that.
+
+KivoBot is signed "ad hoc". That signature does not show who made
+the app, and it does not show that nobody changed it. Only download
+KivoBot from a source you trust.
+
+Keep the app in Applications: a copy in Downloads or on the
+Desktop can be changed by other programs.
+
+
+YOUR DATA
+
+KivoBot keeps its data in ~/Library/Application Support/KivoBot.
+It never reads or stores the logins of your agent programs.
+
+To remove KivoBot, quit it, then delete the app and that folder.

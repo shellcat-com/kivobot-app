@@ -1,0 +1,16 @@
+{
+  "name": "@kivobot/app-mac",
+  "version": "0.1.0",
+  "private": true,
+  "description": "This Mac apps through AppleScript.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/app-gateway": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*"
+  }
+}

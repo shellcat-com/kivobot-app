@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- The KivoBot app icon: the Kivo fold crane (packages/ui/src/avatar/folds.ts, the 96 grid)
+       on a deep tile whose top right corner is folded over, as on the selected Settings
+       section. macOS icon grid: an 824 px tile at 100 px from each edge. -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- The tile, rounded at three corners and cut at the top right. -->
+  <path filter="url(#shadow)" fill="#111a26"
+        d="M285,100 H764 L924,260 V739 A185,185 0 0 1 739,924 H285 A185,185 0 0 1 100,739 V285 A185,185 0 0 1 285,100 Z"/>
+  <!-- The flap, folded down onto the tile. -->
+  <polygon points="764,100 924,260 784,260 764,240" fill="#5fd0cf"/>
+  <!-- The crane: x 4..92, y 16..74 on the 96 grid, scaled by 7.2 and centred. -->
+  <g transform="translate(166 220) scale(7.2)">
+    <polygon points="48,16 34,22 44,26 38,60 58,60" fill="#5fd0cf"/>
+    <polygon points="38,60 58,60 48,74" fill="#3a8a89"/>
+    <polygon points="40,58 4,26 46,44" fill="#3a8a89"/>
+    <polygon points="56,58 92,24 50,44" fill="#8be3e2"/>
+  </g>
+</svg>

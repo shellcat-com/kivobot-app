@@ -1,0 +1,45 @@
+// @kivobot/engine-kit/platform: everything that differs between macOS, Windows, and Linux
+// (M3, T55). Code that needs a system-specific command or folder asks here. Only macOS is
+// tested; docs/platforms.md lists what is implemented, hidden, and untested elsewhere.
+
+export {
+  keepAwakeArgv,
+  memoryPressureLevel,
+  PRESSURE,
+  type PressureIo,
+  parseLinuxPressure,
+  parseWindowsProcesses,
+  psAllArgs,
+  type SignalIo,
+  signalTree,
+  TASKKILL_NOT_FOUND,
+  type TreeSpawnOptions,
+  taskkillArgv,
+  treeSpawnOptions,
+  WINDOWS_PROCESS_SCRIPT,
+  type WindowsKillIo,
+  type WindowsProcess,
+  windowsKillTree,
+  windowsProcessArgv,
+  windowsProcesses,
+  windowsTreeOf,
+} from "./processes";
+export {
+  defaultDataDir,
+  executableNames,
+  expandHome,
+  fallbackDirs,
+  featuresOf,
+  type HostSystem,
+  hasDirectory,
+  hostSystem,
+  openUrlCommand,
+  pathDelimiter,
+  type RevealCommand,
+  revealCommand,
+  SYSTEM_FEATURES,
+  type SystemFeatures,
+  type WindowsProgram,
+  windowsProgram,
+  windowsRoot,
+} from "./system";

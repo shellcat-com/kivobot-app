@@ -1,0 +1,48 @@
+{
+  "name": "kivobot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/daemon",
+    "apps/desktop",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "bun run scripts/check.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "bun test",
+    "dev": "bun run scripts/dev.ts",
+    "build": "bun run --filter @kivobot/web build",
+    "build:eventkit": "bun run apps/daemon/src/build-eventkit.ts",
+    "start": "bun run apps/daemon/src/main.ts",
+    "gallery": "bun run --filter @kivobot/ui gallery",
+    "desktop:dev": "scripts/heavy-lock.sh run desktop-dev -- bun run apps/desktop/src/dev.ts",
+    "desktop:build": "scripts/heavy-lock.sh run desktop-build -- bun run apps/desktop/src/build.ts",
+    "app:build": "scripts/heavy-lock.sh run app-build -- bun run apps/desktop/src/app-build.ts",
+    "app:smoke": "bun run apps/desktop/src/app-smoke.ts",
+    "dmg:build": "scripts/heavy-lock.sh run dmg-build -- bun run apps/desktop/src/app-build.ts --dmg",
+    "release:check": "bun run scripts/release/check.ts",
+    "version:bump": "bun run scripts/release/version-bump.ts",
+    "update:key": "bun run apps/desktop/src/update-key.ts",
+    "update:feed": "bun run apps/desktop/src/update-feed.ts",
+    "update:test": "bun run apps/desktop/src/update-e2e.ts",
+    "e2e": "scripts/heavy-lock.sh run e2e -- bunx playwright test",
+    "doctor": "bun run scripts/doctor.ts",
+    "live:claude": "scripts/heavy-lock.sh run live-claude -- bun run packages/engine-claude/live/smoke.ts",
+    "live:codex": "scripts/heavy-lock.sh run live-codex -- bun run packages/engine-codex/live/smoke.ts",
+    "live:acp": "scripts/heavy-lock.sh run live-acp -- bun run packages/engine-acp/live/smoke.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@kivobot/client": "workspace:*",
+    "@kivobot/contracts": "workspace:*",
+    "@playwright/test": "^1.65.1",
+    "@types/bun": "^1.4.5",
+    "axe-core": "4.12.1",
+    "typescript": "^7.0.2"
+  }
+}

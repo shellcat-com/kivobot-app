@@ -1,0 +1,164 @@
+/*
+ * Bot avatar posture and motion (master plan section 9).
+ * Posture lives in custom properties set by BotAvatar. Motion only adds to it, so with
+ * motion off (the animate prop, or prefers-reduced-motion) the figure holds its posture.
+ * Only transforms and opacity animate.
+ */
+
+.kv-avatar {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.kv-av-svg {
+  display: block;
+  overflow: visible;
+  opacity: var(--av-opacity);
+  transition: opacity var(--duration-panel) var(--ease);
+}
+
+.kv-av-facet {
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.kv-avatar[data-small="true"] .kv-av-facet {
+  stroke-width: 0.5;
+}
+
+.kv-av-figure {
+  transform-box: view-box;
+  rotate: var(--av-lean);
+  scale: 1 var(--av-squash);
+  transition:
+    rotate var(--duration-panel) var(--ease),
+    scale var(--duration-panel) var(--ease);
+}
+
+.kv-av-flap {
+  transform-box: view-box;
+  rotate: var(--av-flap);
+  transition: rotate var(--duration-panel) var(--ease);
+}
+
+.kv-av-badge,
+.kv-av-spark {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+.kv-av-badge {
+  right: calc(var(--av-badge) * -0.12);
+  bottom: calc(var(--av-badge) * -0.12);
+  width: var(--av-badge);
+  height: var(--av-badge);
+}
+
+.kv-av-spark {
+  left: calc(var(--av-spark) * -0.15);
+  top: calc(var(--av-spark) * -0.15);
+  width: var(--av-spark);
+  height: var(--av-spark);
+}
+
+.kv-av-turning {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+/* Motion, only while animate is on and the system allows it. */
+@media (prefers-reduced-motion: no-preference) {
+  .kv-avatar[data-animate="true"][data-changed="true"][data-state="idle"] .kv-av-figure {
+    animation: kv-av-settle 420ms var(--ease) 1;
+  }
+  .kv-avatar[data-animate="true"][data-state="thinking"] .kv-av-flap {
+    animation: kv-av-sway 2400ms ease-in-out infinite alternate;
+  }
+  .kv-avatar[data-animate="true"][data-state="working"] .kv-av-flap {
+    animation: kv-av-flutter 1600ms var(--ease) infinite;
+  }
+  .kv-avatar[data-animate="true"][data-state="working"] .kv-av-turning {
+    animation: kv-av-turn 1400ms linear infinite;
+  }
+  .kv-avatar[data-animate="true"][data-changed="true"][data-state="done"] .kv-av-figure {
+    animation: kv-av-hop 520ms var(--ease) 1;
+  }
+}
+
+.kv-avatar[data-animate="false"] *,
+.kv-avatar[data-animate="false"] {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kv-avatar,
+  .kv-avatar * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes kv-av-settle {
+  0% {
+    translate: 0 -3%;
+  }
+  60% {
+    translate: 0 1%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kv-av-hop {
+  0% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -9%;
+  }
+  75% {
+    translate: 0 1.5%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kv-av-sway {
+  from {
+    rotate: var(--av-flap);
+  }
+  to {
+    rotate: calc(var(--av-flap) + var(--av-sway));
+  }
+}
+
+/* Short bursts: three quick beats, then a rest. */
+@keyframes kv-av-flutter {
+  0%,
+  36%,
+  100% {
+    rotate: var(--av-flap);
+  }
+  6%,
+  18%,
+  30% {
+    rotate: calc(var(--av-flap) + var(--av-sway));
+  }
+  12%,
+  24% {
+    rotate: var(--av-flap);
+  }
+}
+
+@keyframes kv-av-turn {
+  to {
+    rotate: 360deg;
+  }
+}

@@ -1,0 +1,9 @@
+# Bun settings for the KivoBot workspace.
+# Dependencies do not run install scripts unless they are listed as trusted in package.json.
+# Review `bun pm untrusted` before trusting one.
+
+[test]
+# Tests live next to the code as *.test.ts. Browser tests are tests/e2e/*.e2e.ts and run with
+# Playwright (bun run e2e), never here.
+root = "."
+pathIgnorePatterns = ["tests/e2e/**", "**/node_modules/**"]

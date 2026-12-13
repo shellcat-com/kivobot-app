@@ -1,0 +1,17 @@
+{
+  "name": "@kivobot/screen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser per bot: playwright-core with the cached Chromium.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*/index.ts"
+  },
+  "dependencies": {
+    "@kivobot/contracts": "workspace:*",
+    "@kivobot/core": "workspace:*",
+    "@kivobot/engine-kit": "workspace:*",
+    "playwright-core": "1.65.1"
+  }
+}
